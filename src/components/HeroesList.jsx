@@ -6,9 +6,45 @@
 // y los pinte cuando la promesa se resuelva.
 
 import HeroCard from './HeroCard';
+import {getHeroes} from "../services/heroes-service.js"
+import { useEffect, useState } from 'react';
+import Loading from "./Loading.jsx"
+import ErrorMessage from "./ErrorMessage.jsx"
 
 function HeroesList() {
-  const heroes = [];
+  const [heroes, setHeroes] = useState(undefined)
+  const [error, setError] = useState("")
+
+  const loadHeroes = () => {
+    setError("")
+    setHeroes(undefined)
+    getHeroes().then((heroes) => {
+      setHeroes(heroes)
+    }).catch((error) => {
+      setError(error)
+    })
+  }
+
+  useEffect(() => {
+    console.log("HeroeList montado")
+    loadHeroes()
+  }, [])
+  
+  if(error) {
+    return(
+      <div>
+        <ErrorMessage message={error.message} />
+        <button onClick={loadHeroes} className='button'>Reintentar</button>
+      </div>
+    )
+  }
+
+  if(heroes === undefined){
+    return (
+      <Loading />
+    )
+  }
+
 
   return (
     <section>
