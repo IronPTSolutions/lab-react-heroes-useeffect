@@ -14,7 +14,7 @@ En este lab vas a practicar:
 
 - El hook **`useEffect`** para ejecutar código cuando un componente se monta.
 - El **dependency array** (`[]`) y por qué es importante.
-- Cómo consumir una **promesa** (con `.then()` / `.catch()` o con `async/await`).
+- Cómo consumir una **promesa** con `.then()`, `.catch()` y `.finally()`.
 - Cómo combinar `useEffect` + `useState` para pintar datos asíncronos.
 - Cómo gestionar los estados de **carga** y **error**.
 
@@ -154,10 +154,7 @@ Dentro del efecto:
 1. Llama a `getHeroes()`.
 2. Cuando la promesa se **resuelva**, guarda los héroes en el estado usando el setter de tu `useState`.
 
-Puedes resolverlo de dos formas. **Haz primero una y luego intenta la otra:**
-
-- **Opción A – `.then()`**: encadena un `.then()` a la promesa y usa el valor que recibe el callback.
-- **Opción B – `async/await`**: ⚠️ el callback de `useEffect` **no puede ser `async`** (React espera que devuelva nada o una función de limpieza, no una promesa). Pista: define una función `async` **dentro** del efecto y llámala justo después.
+Pista: encadena un `.then()` a la promesa que devuelve `getHeroes()` y usa el valor que recibe el callback.
 
 #### ✅ Resultado esperado
 
@@ -182,7 +179,7 @@ Esos 1.5 segundos de "0 héroes" no quedan bien: el usuario puede pensar que no 
 Crea un nuevo estado (por ejemplo `loading`) que indique si estamos esperando la respuesta de la API.
 
 - ¿Con qué valor debería empezar? Recuerda que **la petición se lanza nada más montarse** el componente.
-- ¿En qué momento exacto tienes que cambiarlo? Piensa en **todos** los caminos que puede tomar la promesa (resuelta o rechazada). Investiga qué hace `.finally()`, o cuál es su equivalente con `try/catch`.
+- ¿En qué momento exacto tienes que cambiarlo? Piensa en **todos** los caminos que puede tomar la promesa (resuelta o rechazada). Investiga qué hace `.finally()`.
 
 #### 2.2 - Renderizado condicional
 
@@ -220,7 +217,7 @@ a `true`. A partir de ahora, la petición fallará aproximadamente la mitad de l
 #### 3.2 - Captura el error
 
 1. Crea un nuevo estado para guardar el error (por ejemplo `error`). ¿Cuál es un buen valor inicial para "no hay error"?
-2. Captura el rechazo de la promesa (`.catch()` si usaste `.then()`, o `try/catch` si usaste `async/await`) y guarda el **mensaje** del error en el estado.
+2. Captura el rechazo de la promesa encadenando un `.catch()` y guarda el **mensaje** del error en el estado.
 3. Asegúrate de que el spinner desaparece **también** cuando hay error.
 
 #### 3.3 - Muestra el error
@@ -262,8 +259,7 @@ Contesta brevemente estas preguntas en un archivo `ANSWERS.md` en la raíz del p
 
 1. ¿Por qué hacemos la petición dentro de un `useEffect` y no directamente en el cuerpo del componente?
 2. ¿Qué diferencia hay entre `useEffect(fn)`, `useEffect(fn, [])` y `useEffect(fn, [algo])`?
-3. ¿Por qué el callback de `useEffect` no puede ser una función `async`?
-4. En el primer render, ¿qué valor tiene `heroes`? ¿Y en el segundo? ¿Qué provoca ese segundo render?
+3. En el primer render, ¿qué valor tiene `heroes`? ¿Y en el segundo? ¿Qué provoca ese segundo render?
 
 <br>
 
