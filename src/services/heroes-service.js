@@ -12,7 +12,7 @@ import heroes from '../data/heroes';
 const NETWORK_DELAY = 1500;
 
 // Cámbialo a `true` en la Iteración 3 para que la API falle de vez en cuando.
-const SIMULATE_ERRORS = false;
+const SIMULATE_ERRORS = true;
 
 // Probabilidad de fallo cuando SIMULATE_ERRORS está activado (0.5 = 50%).
 const ERROR_RATE = 0.5;
