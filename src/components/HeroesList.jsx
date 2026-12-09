@@ -6,9 +6,42 @@
 // y los pinte cuando la promesa se resuelva.
 
 import HeroCard from './HeroCard';
+import { getHeroes } from '../services/heroes-service';
+import { useState, useEffect } from 'react'
+import Loading from './Loading'
+import ErrorMessage from './ErrorMessage'
 
 function HeroesList() {
-  const heroes = [];
+  const [heroes,  setHeroes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [attempts, setAttempts] = useState(0);
+
+  useEffect(() =>{
+    getHeroes()
+    .then((data) => {
+      setHeroes(data)
+    })
+    .catch((err) => {
+      setError(err.message)
+    })
+    .finally(() => {
+      setLoading(false)
+    })
+  }, [attempts])
+
+  if (loading) {
+    return <Loading />
+  }
+  if (error) {
+   <>
+    return <ErrorMessage message={error} />
+
+    <button onClick={() => setAttempts((prev) => prev + 1)}>
+      Reintentar
+    </button> 
+   </>  
+  }
 
   return (
     <section>
